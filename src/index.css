@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Scrollbar Hide Utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari, Opera */
+}
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Print Styles */
+@media print {
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    background: white !important;
+    font-size: 12px;
+  }
+  
+  aside, header, nav, .no-print {
+    display: none !important;
+  }
+  
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  
+  .print-break {
+    page-break-before: always;
+  }
+  
+  .page-break {
+    page-break-inside: avoid;
+    page-break-after: auto;
+    margin-bottom: 20px;
+  }
+  
+  .print-section {
+    width: 100%;
+  }
+  
+  table {
+    font-size: 11px;
+    width: 100%;
+  }
+  
+  th, td {
+    padding: 6px 8px !important;
+  }
+  
+  .bg-gray-900, .bg-gradient-to-r {
+    background: #1f2937 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .text-green-400 {
+    color: #34d399 !important;
+  }
+  
+  .text-green-600, .text-green-700 {
+    color: #059669 !important;
+  }
+  
+  /* Sayfa başlığı ve numarası */
+  @page {
+    margin: 1cm;
+    size: A4;
+  }
+  
+  /* Her restoran tablosu yeni sayfada başlasın */
+  .page-break:not(:first-child) {
+    page-break-before: always;
+  }
+}
